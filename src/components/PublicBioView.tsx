@@ -34,6 +34,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { getBrandIconCandidates } from "@/lib/brand-icons";
+import { isProPlan } from "@/lib/plans";
 import {
   computeInitials,
   CreatorProfileData,
@@ -626,6 +627,8 @@ export function PublicBioView({
     profile.floatingButtonUrl,
   ]);
 
+  const userIsPro = isProPlan(profile);
+
   const showFloatingButton = Boolean(
     profile.floatingButtonEnabled && floatingTargetUrl
   );
@@ -634,7 +637,7 @@ export function PublicBioView({
     eventName: "CouponCopied" | "AffiliateClick" | "ContactClick",
     data: Record<string, unknown>
   ) {
-    if (previewMode || typeof window === "undefined") return;
+    if (previewMode || !userIsPro || typeof window === "undefined") return;
     try {
       if (window.fbq) {
         if (eventName === "CouponCopied") {
@@ -2044,8 +2047,8 @@ export function PublicBioView({
         />
       ) : null}
 
-      {/* Pixels de Rastreamento (Meta, GTM/GA4, TikTok) */}
-      {!previewMode && profile.metaPixelId ? (
+      {/* Pixels de Rastreamento (Meta, GTM/GA4, TikTok) — exclusivo Pro */}
+      {!previewMode && userIsPro && profile.metaPixelId ? (
         <Script
           id="meta-pixel-script"
           strategy="afterInteractive"
@@ -2066,7 +2069,7 @@ export function PublicBioView({
         />
       ) : null}
 
-      {!previewMode && profile.gtmId ? (
+      {!previewMode && userIsPro && profile.gtmId ? (
         profile.gtmId.trim().startsWith("GTM-") ? (
           <Script
             id="gtm-container-script"
@@ -2103,7 +2106,7 @@ export function PublicBioView({
         )
       ) : null}
 
-      {!previewMode && profile.tiktokPixelId ? (
+      {!previewMode && userIsPro && profile.tiktokPixelId ? (
         <Script
           id="tiktok-pixel-script"
           strategy="afterInteractive"

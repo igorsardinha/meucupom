@@ -3691,17 +3691,44 @@ export function DashboardClient({
               <div className="rounded-2xl border border-[#94C5FF]/14 bg-[#0E1624] p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div>
-                    <h2 className="text-base font-extrabold flex items-center gap-2">
+                    <h2 className="text-base font-extrabold flex flex-wrap items-center gap-2">
                       <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400">
                         🎯
                       </span>
                       <span>Pixels de Rastreamento & Conversão</span>
+                      {!userIsPro ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">
+                          <Crown className="h-3 w-3" aria-hidden="true" />
+                          <span>Recurso Pro</span>
+                        </span>
+                      ) : null}
                     </h2>
                     <p className="mt-0.5 text-xs text-[#9CB3CE]">
                       Conecte seus pixels para medir o tráfego de anúncios, criar públicos personalizados e acompanhar conversões de cupons.
                     </p>
                   </div>
                 </div>
+
+                {!userIsPro ? (
+                  <div className="mb-4 flex flex-col items-center justify-between gap-3 rounded-xl border border-amber-400/25 bg-amber-400/8 p-4 text-center sm:flex-row sm:text-left">
+                    <div>
+                      <p className="text-sm font-extrabold text-amber-100">
+                        Pixels de rastreamento exclusivos do Plano Pro
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#9CB3CE]">
+                        Assine o Pro para conectar Meta Pixel, Google Tag Manager/GA4 e TikTok Pixel e enviar eventos de conversão direto da sua página.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("plan")}
+                      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-amber-400 px-4 text-xs font-extrabold text-[#08101C] hover:bg-amber-300 transition"
+                    >
+                      <Crown className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Desbloquear no Pro</span>
+                    </button>
+                  </div>
+                ) : null}
 
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -3713,12 +3740,15 @@ export function DashboardClient({
                       <input
                         id="meta-pixel"
                         type="text"
+                        disabled={!userIsPro}
                         value={profile.metaPixelId}
                         onChange={(e) =>
                           setProfile((p) => ({ ...p, metaPixelId: e.target.value.trim() }))
                         }
                         placeholder="Ex: 123456789012345"
-                        className="mc-input min-h-[46px] w-full rounded-xl border border-white/15 bg-[#09101B] px-3 font-mono text-xs text-white placeholder:text-white/30"
+                        className={`mc-input min-h-[46px] w-full rounded-xl border border-white/15 bg-[#09101B] px-3 font-mono text-xs text-white placeholder:text-white/30 ${
+                          !userIsPro ? "cursor-not-allowed opacity-55" : ""
+                        }`}
                       />
                       <p className="mt-1 text-[11px] text-[#9CB3CE]">ID do Pixel no Gerenciador de Anúncios</p>
                     </div>
@@ -3731,12 +3761,15 @@ export function DashboardClient({
                       <input
                         id="gtm-id"
                         type="text"
+                        disabled={!userIsPro}
                         value={profile.gtmId}
                         onChange={(e) =>
                           setProfile((p) => ({ ...p, gtmId: e.target.value.trim() }))
                         }
                         placeholder="Ex: GTM-XXXXXXX ou G-XXXXXXX"
-                        className="mc-input min-h-[46px] w-full rounded-xl border border-white/15 bg-[#09101B] px-3 font-mono text-xs text-white placeholder:text-white/30"
+                        className={`mc-input min-h-[46px] w-full rounded-xl border border-white/15 bg-[#09101B] px-3 font-mono text-xs text-white placeholder:text-white/30 ${
+                          !userIsPro ? "cursor-not-allowed opacity-55" : ""
+                        }`}
                       />
                       <p className="mt-1 text-[11px] text-[#9CB3CE]">GTM Container ID ou Measurement ID</p>
                     </div>
@@ -3749,12 +3782,15 @@ export function DashboardClient({
                       <input
                         id="tiktok-pixel"
                         type="text"
+                        disabled={!userIsPro}
                         value={profile.tiktokPixelId}
                         onChange={(e) =>
                           setProfile((p) => ({ ...p, tiktokPixelId: e.target.value.trim() }))
                         }
                         placeholder="Ex: C1234567890ABCDEF"
-                        className="mc-input min-h-[46px] w-full rounded-xl border border-white/15 bg-[#09101B] px-3 font-mono text-xs text-white placeholder:text-white/30"
+                        className={`mc-input min-h-[46px] w-full rounded-xl border border-white/15 bg-[#09101B] px-3 font-mono text-xs text-white placeholder:text-white/30 ${
+                          !userIsPro ? "cursor-not-allowed opacity-55" : ""
+                        }`}
                       />
                       <p className="mt-1 text-[11px] text-[#9CB3CE]">Código do Pixel no TikTok Ads Manager</p>
                     </div>
@@ -3784,19 +3820,30 @@ export function DashboardClient({
                   </div>
 
                   <div className="flex justify-end pt-2">
-                    <button
-                      type="button"
-                      disabled={savingProfile}
-                      onClick={() => saveProfilePatch()}
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#1E60CF] px-4 text-xs font-bold text-white transition hover:bg-[#256EE8] disabled:opacity-60"
-                    >
-                      {savingProfile ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                      ) : (
-                        <Save className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
-                      <span>Salvar Pixels</span>
-                    </button>
+                    {userIsPro ? (
+                      <button
+                        type="button"
+                        disabled={savingProfile}
+                        onClick={() => saveProfilePatch()}
+                        className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#1E60CF] px-4 text-xs font-bold text-white transition hover:bg-[#256EE8] disabled:opacity-60"
+                      >
+                        {savingProfile ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Save className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span>Salvar Pixels</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab("plan")}
+                        className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-amber-400 px-4 text-xs font-extrabold text-[#08101C] transition hover:bg-amber-300"
+                      >
+                        <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Disponível no Plano Pro</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

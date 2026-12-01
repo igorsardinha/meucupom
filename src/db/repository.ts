@@ -476,6 +476,24 @@ export async function updateProfileForUser(
     };
   }
 
+  const tryingToSetPixel =
+    (typeof patch.metaPixelId === "string" &&
+      patch.metaPixelId.trim() !== "" &&
+      patch.metaPixelId.trim() !== current.metaPixelId) ||
+    (typeof patch.gtmId === "string" &&
+      patch.gtmId.trim() !== "" &&
+      patch.gtmId.trim() !== current.gtmId) ||
+    (typeof patch.tiktokPixelId === "string" &&
+      patch.tiktokPixelId.trim() !== "" &&
+      patch.tiktokPixelId.trim() !== current.tiktokPixelId);
+
+  if (!userIsPro && tryingToSetPixel) {
+    return {
+      ok: false,
+      error: "Os pixels de rastreamento (Meta, Google/GA4 e TikTok) são exclusivos do Plano Pro.",
+    };
+  }
+
   const displayName =
     typeof patch.displayName === "string" && patch.displayName.trim()
       ? patch.displayName.trim().slice(0, 80)
@@ -624,17 +642,26 @@ export async function updateProfileForUser(
       typeof patch.searchEnabled === "boolean"
         ? patch.searchEnabled
         : current.searchEnabled,
-    metaPixelId:
-      typeof patch.metaPixelId === "string"
+    metaPixelId: userIsPro
+      ? typeof patch.metaPixelId === "string"
         ? patch.metaPixelId.trim().slice(0, 50)
+        : current.metaPixelId
+      : patch.metaPixelId === ""
+        ? ""
         : current.metaPixelId,
-    gtmId:
-      typeof patch.gtmId === "string"
+    gtmId: userIsPro
+      ? typeof patch.gtmId === "string"
         ? patch.gtmId.trim().slice(0, 30)
+        : current.gtmId
+      : patch.gtmId === ""
+        ? ""
         : current.gtmId,
-    tiktokPixelId:
-      typeof patch.tiktokPixelId === "string"
+    tiktokPixelId: userIsPro
+      ? typeof patch.tiktokPixelId === "string"
         ? patch.tiktokPixelId.trim().slice(0, 50)
+        : current.tiktokPixelId
+      : patch.tiktokPixelId === ""
+        ? ""
         : current.tiktokPixelId,
     updatedAt: new Date(),
   };

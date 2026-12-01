@@ -111,6 +111,7 @@ export const PLAN_CARDS = [
       "14 fundos exclusivos (com desenhos) e temas Pro bloqueados",
       "Bordas Pílula e Super Arredondada exclusivas do Pro",
       "Animações básicas de destaque",
+      "Pixels de rastreamento (Meta, Google/GA4 e TikTok) exclusivos do Pro",
     ],
   },
   {
@@ -128,6 +129,7 @@ export const PLAN_CARDS = [
       "Todos os temas prontos exclusivos com ícones visuais",
       "Todas as animações de destaque (Flutuação, Balanço, Aura)",
       "Analytics detalhado com gráfico de 7 e 30 dias",
+      "Pixels de rastreamento (Meta Pixel, Google Tag Manager/GA4 e TikTok Pixel)",
       "Prioridade em novos recursos e suporte",
     ],
     limitations: [],
